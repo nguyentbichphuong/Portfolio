@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bích Phương | Portfolio & CV</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Poppins cho tiêu đề, Inter cho nội dung -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Cấu hình Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ec4899', // Pink 500
+                        secondary: '#8b5cf6', // Purple 500
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hiệu ứng hiển thị khi cuộn trang */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hiệu ứng nổi cho ảnh */
+        .float-anim {
+            animation: floating 4s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Nền Gradient mờ ảo */
+        .bg-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Thanh cuộn mượt */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden relative">
+
+    <!-- Background Blobs -->
+    <div class="bg-blob bg-pink-300 w-96 h-96 rounded-full top-0 left-0"></div>
+    <div class="bg-blob bg-purple-300 w-96 h-96 rounded-full top-1/3 right-0"></div>
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <nav class="fixed w-full z-50 backdrop-blur-md bg-white/70 border-b border-slate-200 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                BP.
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium text-sm">
+                <a href="#about" class="hover:text-primary transition">Về Tôi</a>
+                <a href="#experience" class="hover:text-primary transition">Kinh Nghiệm</a>
+                <a href="#skills" class="hover:text-primary transition">Kỹ Năng & Học Vấn</a>
+                <a href="#contact" class="hover:text-primary transition">Liên Hệ</a>
+            </div>
+            <!-- Nút liên hệ nhanh -->
+            <a href="mailto:nguyenthibichphuong11.1cbq@gmail.com" class="hidden md:inline-block px-5 py-2.5 rounded-full bg-slate-900 text-white font-medium hover:bg-slate-800 transition transform hover:-translate-y-0.5 shadow-lg">
+                Gửi Email
+            </a>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-slate-800 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION (Trang chủ) -->
+    <section id="home" class="min-h-screen flex items-center pt-20 relative">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
+            
+            <!-- Cột Text -->
+            <div class="reveal active order-2 md:order-1">
+                <span class="inline-block py-1 px-3 rounded-full bg-pink-100 text-pink-600 font-semibold text-sm mb-4 border border-pink-200">
+                    Marketing & E-commerce Enthusiast 🚀
+                </span>
+                <h1 class="text-5xl lg:text-6xl font-heading font-extrabold leading-tight mb-4">
+                    Xin chào, tôi là <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Bích Phương</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                    Sinh viên Quản Trị Kinh Doanh PSU (Đại học Duy Tân). 
+                    Tôi đam mê sáng tạo nội dung, tổ chức sự kiện và luôn mong muốn mang đến những giá trị đột phá qua từng dự án.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#experience" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg shadow-pink-500/30 hover:shadow-pink-500/50 transition transform hover:-translate-y-1">
+                        Xem Dự Án
+                    </a>
+                    <a href="#contact" class="px-8 py-3.5 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-semibold hover:border-slate-300 hover:bg-slate-50 transition">
+                        Liên Hệ Ngay
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cột Hình Ảnh (Ảnh đại diện ban đêm) -->
+            <div class="reveal active order-1 md:order-2 flex justify-center relative">
+                <!-- Vòng tròn trang trí -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-pink-300 to-purple-400 rounded-full blur-2xl opacity-40 float-anim"></div>
+                <!-- Khung ảnh chính -->
+                <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 bg-white shadow-2xl z-10">
+                    <img src="z7485616683295_b55d49f41c950318c60a3dd9972195bf.jpg" 
+                         onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'"
+                         alt="Bích Phương" 
+                         class="w-full h-full object-cover rounded-full border-4 border-slate-50">
+                </div>
+                
+                <!-- Badge Nổi -->
+                <div class="absolute bottom-10 -left-6 bg-white p-4 rounded-2xl shadow-xl z-20 flex items-center gap-3 float-anim" style="animation-delay: 1s;">
+                    <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-primary text-xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Học vấn</p>
+                        <p class="text-sm font-bold">Sinh viên Năm 3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT & MỤC TIÊU NGHỀ NGHIỆP -->
+    <section id="about" class="py-20 bg-white relative">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="text-3xl font-heading font-bold text-slate-800 mb-6 relative inline-block">
+                Mục Tiêu Nghề Nghiệp
+                <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-1.5 bg-primary rounded-full"></div>
+            </h2>
+            <div class="bg-slate-50 p-8 md:p-10 rounded-3xl border border-slate-100 shadow-sm mt-10">
+                <i class="fa-solid fa-quote-left text-4xl text-slate-200 mb-4"></i>
+                <p class="text-lg md:text-xl text-slate-600 leading-relaxed font-medium">
+                    Có thế mạnh về <span class="text-primary">tổ chức sự kiện</span>, <span class="text-secondary">sáng tạo nội dung</span>, lên chiến lược và quản lý dự án. Tôi định hướng phát triển chuyên sâu trong lĩnh vực Marketing và Thương mại điện tử. Mục tiêu của tôi là đóng góp năng lực vào các dự án phát triển sản phẩm và xây dựng chiến lược kinh doanh mới cho doanh nghiệp.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KINH NGHIỆM THỰC TẾ (Lồng ảnh Hảo Hảo) -->
+    <section id="experience" class="py-24 relative bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-heading font-bold text-slate-800 mb-4">Kinh Nghiệm Làm Việc</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Những trải nghiệm thực tế giúp tôi rèn luyện bản lĩnh và kỹ năng chuyên môn.</p>
+            </div>
+
+            <!-- Card Kinh Nghiệm -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100 reveal flex flex-col lg:flex-row group">
+                
+                <!-- Cột Nội Dung -->
+                <div class="w-full lg:w-3/5 p-8 md:p-12 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 text-sm font-semibold">
+                            <i class="fa-regular fa-calendar mr-2"></i>Tháng 4 - 07/2025
+                        </span>
+                        <span class="px-4 py-1.5 rounded-full bg-pink-50 text-pink-600 text-sm font-semibold">
+                            Nhân viên Bán hàng
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-2xl md:text-3xl font-heading font-bold text-slate-800 mb-2">Nhà Hàng Mạnh Triều</h3>
+                    <p class="text-slate-500 mb-6"><i class="fa-solid fa-location-dot mr-2"></i>247 Điện Biên Phủ, Đà Nẵng</p>
+                    
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Sử dụng kỹ năng giao tiếp khéo léo để giới thiệu sản phẩm. Đảm bảo sự chuyên nghiệp trong phong cách phục vụ nhằm nâng cao tối đa trải nghiệm của khách hàng.
+                    </p>
+
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <h4 class="font-bold text-slate-800 mb-3 text-lg flex items-center">
+                            <i class="fa-solid fa-trophy text-yellow-500 mr-2"></i> Thành Tích Nổi Bật
+                        </h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-green-500 mt-1 mr-3"></i>
+                                <span class="text-slate-600">Lên chiến dịch mới giúp tăng doanh số của nhà hàng lên <strong class="text-primary">30% chỉ trong 1 tháng</strong>.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-green-500 mt-1 mr-3"></i>
+                                <span class="text-slate-600">Trực tiếp tham gia chiến dịch quảng cáo offline cho thương hiệu <strong class="text-primary">Mì Hảo Hảo</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cột Hình Ảnh (Ảnh Hảo Hảo) -->
+                <div class="w-full lg:w-2/5 relative overflow-hidden bg-slate-200 min-h-[300px] lg:min-h-full">
+                    <img src="tích cực.jpg" 
+                         onerror="this.src='https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80'"
+                         alt="Chiến dịch Hảo Hảo" 
+                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+                        <p class="text-white font-medium text-sm">
+                            <i class="fa-solid fa-camera mr-2"></i>Khoảnh khắc thực tế tại sự kiện
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Hoạt động -->
+            <div class="mt-8 bg-white p-8 rounded-3xl border border-slate-100 shadow-sm reveal flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-500 flex shrink-0 items-center justify-center text-xl">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-heading font-bold text-slate-800 mb-2">Hoạt động Cộng đồng</h3>
+                    <p class="text-slate-600">Tích cực tham gia các Câu lạc bộ tình nguyện của Trường, Đoàn thanh niên và Xã, rèn luyện kỹ năng tổ chức và cống hiến vì cộng đồng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KỸ NĂNG, HỌC VẤN & NGÔN NGỮ -->
+    <section id="skills" class="py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            
+            <!-- Cột Học Vấn & Chứng Chỉ -->
+            <div class="reveal">
+                <h2 class="text-3xl font-heading font-bold text-slate-800 mb-8">Học Vấn & Chứng Chỉ</h2>
+                
+                <div class="relative border-l-2 border-slate-200 pl-8 ml-3 space-y-10">
+                    <!-- Item Học Vấn -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-primary border-4 border-white shadow-sm"></div>
+                        <h3 class="text-xl font-bold text-slate-800">Đại học Duy Tân – Đà Nẵng</h3>
+                        <p class="text-primary font-medium mb-2">Quản Trị Kinh Doanh PSU</p>
+                        <p class="text-sm text-slate-500 bg-slate-100 inline-block px-3 py-1 rounded-full mb-3">Niên khóa: 2023 - 2027</p>
+                        <p class="text-slate-600">Hiện đang là sinh viên năm 3. Tập trung phát triển kiến thức nền tảng về kinh doanh, quản trị và marketing ứng dụng.</p>
+                    </div>
+
+                    <!-- Item Chứng chỉ & Ngôn ngữ -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-secondary border-4 border-white shadow-sm"></div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Chứng Chỉ & Ngôn Ngữ</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center gap-3">
+                                <i class="fa-solid fa-language text-2xl text-secondary"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm">Tiếng Anh</p>
+                                    <p class="text-xs text-slate-500">Trình độ: Tốt</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center gap-3">
+                                <i class="fa-solid fa-certificate text-2xl text-yellow-500"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm">TOEIC</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center gap-3">
+                                <i class="fa-solid fa-file-word text-2xl text-blue-500"></i>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm">MOS</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột Kỹ Năng -->
+            <div class="reveal">
+                <h2 class="text-3xl font-heading font-bold text-slate-800 mb-8">Kỹ Năng Nổi Bật</h2>
+                
+                <!-- Kỹ năng mềm -->
+                <div class="mb-10">
+                    <h3 class="text-sm uppercase tracking-widest text-slate-400 font-bold mb-4">Kỹ Năng Chuyên Môn & Mềm</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">Giao tiếp</span>
+                        <span class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">Làm việc nhóm</span>
+                        <span class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">Quản lý thời gian</span>
+                        <span class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">Ra quyết định nhanh</span>
+                        <span class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">Bán hàng</span>
+                        <span class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">Học hỏi nhanh</span>
+                    </div>
+                </div>
+
+                <!-- Phần mềm -->
+                <div>
+                    <h3 class="text-sm uppercase tracking-widest text-slate-400 font-bold mb-4">Phần Mềm / Công Cụ</h3>
+                    <div class="space-y-4">
+                        <!-- Photoshop -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700 flex items-center"><i class="fa-solid fa-bezier-curve text-blue-500 w-5 mr-2"></i> Photoshop</span>
+                                <span class="text-slate-400 text-sm">Thành thạo</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <!-- InDesign -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700 flex items-center"><i class="fa-solid fa-pen-nib text-pink-600 w-5 mr-2"></i> InDesign</span>
+                                <span class="text-slate-400 text-sm">Khá</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-pink-400 to-pink-600 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <!-- MS Office -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700 flex items-center"><i class="fa-brands fa-microsoft text-blue-700 w-5 mr-2"></i> MS Office</span>
+                                <span class="text-slate-400 text-sm">Thành thạo</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT & FOOTER -->
+    <footer id="contact" class="bg-slate-900 text-white pt-20 pb-10">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 border-b border-slate-800 pb-16">
+                <!-- Slogan -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Sẵn sàng cùng doanh nghiệp<br><span class="text-primary">tạo ra sự khác biệt.</span></h2>
+                    <p class="text-slate-400 mb-8 max-w-sm">Liên hệ với tôi ngay hôm nay để thảo luận về cơ hội hợp tác và phát triển.</p>
+                    <a href="mailto:nguyenthibichphuong11.1cbq@gmail.com" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-primary text-white font-bold hover:bg-pink-600 transition shadow-lg shadow-pink-500/20">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Gửi Tin Nhắn
+                    </a>
+                </div>
+                
+                <!-- Thông tin liên hệ -->
+                <div class="space-y-6 flex flex-col justify-center">
+                    <div class="flex items-center p-4 bg-slate-800/50 rounded-2xl hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-xl text-primary shrink-0 mr-4">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400">Số điện thoại</p>
+                            <p class="text-lg font-semibold">082 866 0118</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 bg-slate-800/50 rounded-2xl hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-xl text-primary shrink-0 mr-4">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-sm text-slate-400">Email</p>
+                            <p class="text-lg font-semibold truncate">nguyenthibichphuong11.1cbq@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 bg-slate-800/50 rounded-2xl hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center text-xl text-primary shrink-0 mr-4">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400">Địa chỉ</p>
+                            <p class="text-base font-semibold">80 Nguyễn Thị Cận, Hòa An, Cẩm Lệ, Đà Nẵng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center text-slate-500 text-sm mt-10 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Bích Phương. Thiết kế dạng Landing Page Portfolio.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0 text-xl">
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script xử lý hiệu ứng cuộn trang (Scroll Reveal) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Hàm xử lý xuất hiện các phần tử khi cuộn chuột tới
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    var elementVisible = 100; // Khoảng cách từ dưới lên để bắt đầu hiện
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+
+            // Lắng nghe sự kiện cuộn trang
+            window.addEventListener("scroll", reveal);
+            
+            // Kích hoạt ngay lúc vừa load web xong
+            reveal();
+            
+            // Xử lý logic Navbar đổi màu khi cuộn
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-md');
+                    nav.classList.replace('bg-white/70', 'bg-white/95');
+                } else {
+                    nav.classList.remove('shadow-md');
+                    nav.classList.replace('bg-white/95', 'bg-white/70');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
